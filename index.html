@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Maze Bastion — you build the maze, your towers hold it</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="game-wrap">
+  <canvas id="game-canvas"></canvas>
+
+  <!-- Floating combat popups live here -->
+  <div id="popups"></div>
+
+  <!-- Top HUD -->
+  <div id="hud-top">
+    <div class="stat" id="stat-gold" title="Gold">🪙 <span id="gold-val">0</span></div>
+    <div class="stat" id="stat-hp" title="Base health">💎 <span id="hp-val">20</span></div>
+    <div class="stat" id="stat-wave" title="Wave">Wave <span id="wave-val">0</span>/20</div>
+    <div class="stat" id="stat-left" title="Enemies remaining">👾 <span id="left-val">0</span></div>
+    <div class="stat" id="stat-combo" title="Combo: chain kills to multiply gold">🔥 <span id="combo-val">x1</span><div id="combo-track"><div id="combo-fill"></div></div></div>
+    <div class="spacer"></div>
+    <button class="hud-btn" id="btn-speed" title="Toggle game speed">⏩ 1x</button>
+    <button class="hud-btn" id="btn-pause" title="Pause (P)">⏸</button>
+    <button class="hud-btn" id="btn-mute" title="Mute (M)">🔊</button>
+    <button class="hud-btn" id="btn-restart" title="Restart game">↻</button>
+  </div>
+
+  <div id="boss-bar" class="hidden"><div id="boss-label">🗿 GOLEM</div><div id="boss-track"><div id="boss-fill"></div></div></div>
+
+  <div id="toast"></div>
+
+  <!-- Bottom bar: start wave + shop -->
+  <div id="hud-bottom">
+    <button id="btn-start-wave">▶ Start Wave <span id="next-wave-label">1</span></button>
+    <div id="shop">
+      <div class="shop-card" id="card-wall" data-kind="wall">
+        <div class="card-icon">🧱</div>
+        <div class="card-name">Wall</div>
+        <div class="card-cost">10g</div>
+        <div class="card-key">1</div>
+      </div>
+      <div class="shop-card" id="card-arrow" data-kind="arrow">
+        <div class="card-icon">🏹</div>
+        <div class="card-name">Arrow</div>
+        <div class="card-cost">50g</div>
+        <div class="card-key">2</div>
+      </div>
+      <div class="shop-card" id="card-cannon" data-kind="cannon">
+        <div class="card-icon">💣</div>
+        <div class="card-name">Cannon</div>
+        <div class="card-cost">110g</div>
+        <div class="card-key">3</div>
+      </div>
+      <div class="shop-card" id="card-frost" data-kind="frost">
+        <div class="card-icon">❄️</div>
+        <div class="card-name">Frost</div>
+        <div class="card-cost">80g</div>
+        <div class="card-key">4</div>
+      </div>
+    </div>
+    <div id="hint">Drag to orbit • Scroll to zoom • Click a card, then a tile</div>
+  </div>
+
+  <!-- Selected tower panel -->
+  <div id="tower-panel" class="hidden">
+    <div id="tp-title">Tower</div>
+    <div id="tp-stats"></div>
+    <div class="tp-buttons">
+      <button id="btn-upgrade">⬆ Upgrade</button>
+      <button id="btn-sell">💰 Sell</button>
+      <button id="btn-close-panel">✖</button>
+    </div>
+  </div>
+
+  <!-- Title screen -->
+  <div id="title-screen" class="overlay">
+    <div class="panel">
+      <h1>🏰 MAZE BASTION</h1>
+      <p class="tagline">You build the maze. Your towers hold it.</p>
+      <div class="howto">
+        <p>👹 Enemies pour in from the <b>orange gates</b> and march to your <b>💎 crystal</b>. If 20 get through, the bastion falls.</p>
+        <p>🧱 <b>Walls</b> are cheap. Drop them to force the horde down a long, winding road.</p>
+        <p>🏹 <b>Towers</b> shoot on their own: Arrow is fast, 💣 Cannon splashes, ❄️ Frost slows. Tap a tower to <b>upgrade</b> or <b>sell</b> it.</p>
+        <p>🚧 You can never seal the road completely. The maze must always leave a way through.</p>
+        <p>🗿 Every 5th wave a <b>GOLEM</b> comes. If its road gets too long it <b>smashes through a wall</b> to shortcut. Keep spare gold to rebuild.</p>
+        <p>🔥 Chain kills quickly to raise your <b>combo</b>, up to <b>x5 gold</b>. Let kills stop and it fades.</p>
+        <p>🏆 Survive <b>20 waves</b> to win, then try endless mode.</p>
+        <p class="controls-line">Mouse / touch: drag to orbit, scroll or pinch to zoom.<br>Keys: 1-4 build, Space start wave, P pause, M mute.</p>
+      </div>
+      <button id="btn-play" class="big-btn">▶ Play</button>
+      <p id="best-line" class="best-line"></p>
+    </div>
+  </div>
+
+  <!-- End screen (game over / victory) -->
+  <div id="end-screen" class="overlay hidden">
+    <div class="panel">
+      <h1 id="end-title">💀 The Bastion Has Fallen</h1>
+      <p id="end-text"></p>
+      <div id="end-buttons">
+        <button id="btn-endless" class="big-btn hidden">♾️ Continue: Endless Mode</button>
+        <button id="btn-again" class="big-btn">↻ Play Again</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="vignette"></div>
+</div>
+<script src="three.min.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
